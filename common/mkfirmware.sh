@@ -154,7 +154,13 @@ check_partition_size() {
 				rootfs_img=`realpath $ROCKDEV/rootfs.img`
 				if [ -f $rootfs_img ]
 				then
-					echo "mkupdate.sh will resize the rootfs partition."
+					if [ "x$RK_RESIZE_ROOTFS" == "xYES" ]; then
+						echo "mkupdate.sh will resize the rootfs partition."
+					elif [ $rootfs_part_size_bytes -lt `du -b $rootfs_img | awk '{print $1}'` ]
+					then
+						echo -e "\e[31m error: rootfs image size exceed parameter! \e[0m"
+						return -1
+					fi
 				fi
 			;;
 		esac
