@@ -1076,10 +1076,9 @@ function gen_file_name() {
 	fi
 
 	local sdk_version=""
-	local manifest=`grep "include name"  ${TOP_DIR}/.repo/manifest.xml | awk -F\" '{print $2}'`
-	manifest=`realpath ${TOP_DIR}/.repo/manifests/${manifest}`
+	local manifest=$(realpath ${TOP_DIR}/.repo/manifest.xml)
 	if [[ -f $manifest ]]; then
-		manifest=$(basename ${manifest} .xml)
+		manifest=$(basename $(realpath ${TOP_DIR}/.repo/manifest.xml) .xml)
 		sdk_version=$(echo $manifest | sed -n 's/.*[-_]\([vV][0-9.a-zA-Z]*\).*/\1/p')
 		IMGNAME+=_${sdk_version}
 	fi
